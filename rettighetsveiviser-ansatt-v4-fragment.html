@@ -1,0 +1,1046 @@
+<style>
+  .rv-page {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f6f7;
+    color: #1a1a1a;
+  }
+
+  .rv-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+
+  .rv-page-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #005260;
+    margin: 0 0 0.25rem 0;
+  }
+
+  .rv-page-subtitle {
+    font-size: 0.95rem;
+    color: #555;
+    margin: 0 0 2rem 0;
+    line-height: 1.5;
+  }
+
+  .rv-wizard {
+    font-family: inherit;
+    max-width: 720px;
+    color: #1a1a1a;
+  }
+
+  .rv-wizard * {
+    box-sizing: border-box;
+  }
+
+  .rv-card {
+    border: 2px solid #005260;
+    border-radius: 16px;
+    padding: 2rem 2.25rem;
+    background: #fff;
+    position: relative;
+    box-shadow: 0 2px 12px rgba(0, 82, 96, 0.08);
+  }
+
+  .rv-progress {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .rv-progress-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #CCDCDF;
+    transition: background 0.3s ease;
+  }
+
+  .rv-progress-dot.active { background: #005260; }
+  .rv-progress-dot.completed { background: #1F9562; }
+
+  .rv-step-label {
+    font-size: 0.8rem;
+    color: #005260;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+
+  .rv-question {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: #1a1a1a;
+    line-height: 1.4;
+  }
+
+  .rv-hint {
+    font-size: 0.9rem;
+    color: #555;
+    margin: -0.75rem 0 1.25rem 0;
+    line-height: 1.5;
+  }
+
+  .rv-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .rv-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    border: 2px solid #E5EEEF;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #fff;
+    line-height: 1.4;
+    font-size: 0.93rem;
+  }
+
+  .rv-option:hover {
+    border-color: #80A8AF;
+    background: #F7FAFA;
+  }
+
+  .rv-option:focus-within {
+    outline: 3px solid #005260;
+    outline-offset: 2px;
+    border-color: #005260;
+  }
+
+  .rv-option.selected {
+    border-color: #005260;
+    background: #E5EEEF;
+  }
+
+  .rv-option input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .rv-radio {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 50%;
+    border: 2px solid #80A8AF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+
+  .rv-option.selected .rv-radio { border-color: #005260; }
+
+  .rv-option.selected .rv-radio::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #005260;
+  }
+
+  .rv-buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .rv-btn {
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    font-size: 0.93rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s ease;
+  }
+
+  .rv-btn:focus-visible {
+    outline: 3px solid #005260;
+    outline-offset: 2px;
+  }
+
+  .rv-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .rv-btn-primary { background: #005260; color: #fff; }
+  .rv-btn-primary:hover:not(:disabled) { background: #196370; }
+
+  .rv-btn-secondary { background: #E5EEEF; color: #005260; }
+  .rv-btn-secondary:hover { background: #CCDCDF; }
+
+  .rv-btn-restart {
+    background: transparent;
+    color: #005260;
+    border: 2px solid #CCDCDF;
+  }
+  .rv-btn-restart:hover { border-color: #005260; }
+
+  .rv-result-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #E5EEEF;
+  }
+
+  .rv-result-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .rv-result-icon.green { background: #E9F4EF; color: #1F9562; }
+  .rv-result-icon.yellow { background: #F6F5EB; color: #A5983A; }
+  .rv-result-icon.gray { background: #F2F2F2; color: #7B7B7A; }
+
+  .rv-result-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .rv-result-body {
+    line-height: 1.7;
+    font-size: 0.93rem;
+  }
+
+  .rv-result-body p { margin: 0 0 0.75rem 0; }
+  .rv-result-body strong { color: #005260; }
+
+  .rv-result-section {
+    background: #F7FAFA;
+    border-left: 3px solid #005260;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    border-radius: 0 10px 10px 0;
+  }
+
+  .rv-result-section p { margin: 0 0 0.5rem 0; }
+  .rv-result-section p:last-child { margin-bottom: 0; }
+
+  .rv-note {
+    background: #F6F5EB;
+    border-left: 3px solid #A5983A;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .rv-link-btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.65rem 1.25rem;
+    background: #005260;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.15s ease;
+  }
+
+  .rv-link-btn:hover { background: #196370; }
+
+  .rv-link-btn.rv-link-btn-outline {
+    background: transparent;
+    color: #005260;
+    border: 2px solid #005260;
+  }
+
+  .rv-link-btn.rv-link-btn-outline:hover { background: #E5EEEF; }
+
+  .rv-link-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .rv-helfo-toggle {
+    background: none;
+    border: none;
+    color: #005260;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 0.25rem 0;
+    text-decoration: underline;
+  }
+
+  .rv-helfo-toggle:hover { color: #196370; }
+
+  .rv-helfo-list {
+    display: none;
+    margin: 0.75rem 0 0 0;
+    padding: 0 0 0 1.25rem;
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .rv-helfo-list.open { display: block; }
+
+  .rv-helfo-list li { margin-bottom: 0.2rem; }
+
+  .rv-step { display: none; }
+
+  .rv-step.active {
+    display: block;
+    animation: rvFadeIn 0.3s ease;
+  }
+
+  @keyframes rvFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .rv-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 600px) {
+    .rv-card { padding: 1.25rem; }
+    .rv-question { font-size: 1rem; }
+    .rv-page { padding: 1rem; }
+  }
+</style>
+<div class="rv-page">
+  <h1 class="rv-page-title">Rettighetsveiviser</h1>
+  <p class="rv-page-subtitle">Bruk veiviseren for &#229; finne ut om pasienten har rett til gratis eller rabattert tannbehandling i den offentlige tannhelsetjenesten.</p>
+
+  <div class="rv-wizard" id="rvWizard" role="region" aria-label="Rettighetsveiviser for tannhelsetjenesten">
+    <div id="rvLive" class="rv-sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="rv-card">
+      <div class="rv-progress" id="rvProgress" role="progressbar" aria-label="Fremdrift i veiviseren"></div>
+
+      <!-- STEG 1: Alder -->
+      <div class="rv-step active" id="rvStep1" role="group" aria-labelledby="rvStep1Label rvStep1Q">
+        <div class="rv-step-label" id="rvStep1Label">Steg 1 av 2</div>
+        <div class="rv-question" id="rvStep1Q">Hvilken aldersgruppe tilh&#248;rer pasienten?</div>
+        <div class="rv-options" role="radiogroup" aria-labelledby="rvStep1Q">
+          <label class="rv-option">
+            <input type="radio" name="rv-age" value="0-18" onchange="rvHandleRadio(this, 'age', '0-18')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Barn og unge 0&#8211;18 &#229;r</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-age" value="19-28" onchange="rvHandleRadio(this, 'age', '19-28')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Unge voksne 19&#8211;28 &#229;r</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-age" value="29+" onchange="rvHandleRadio(this, 'age', '29+')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Voksne 29 &#229;r eller eldre</span>
+          </label>
+        </div>
+        <div class="rv-buttons">
+          <button class="rv-btn rv-btn-primary" id="rvNext1" disabled onclick="rvNextStep(1)">Neste steg</button>
+        </div>
+      </div>
+
+      <!-- STEG 2: Livssituasjon (29+) -->
+      <div class="rv-step" id="rvStep2" role="group" aria-labelledby="rvStep2Label rvStep2Q">
+        <div class="rv-step-label" id="rvStep2Label">Steg 2 av 3</div>
+        <div class="rv-question" id="rvStep2Q">Gjelder noen av disse situasjonene for pasienten?</div>
+        <div class="rv-options" role="radiogroup" aria-labelledby="rvStep2Q">
+          <label class="rv-option">
+            <input type="radio" name="rv-situation" value="institusjon" onchange="rvHandleRadio(this, 'situation', 'institusjon')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten bor p&#229; sykehjem eller i et bo- og behandlingssenter</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation" value="hjemmesykepleie" onchange="rvHandleRadio(this, 'situation', 'hjemmesykepleie')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten mottar hjemmesykepleie</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation" value="utviklingshemming" onchange="rvHandleRadio(this, 'situation', 'utviklingshemming')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten har en diagnose som inneb&#230;rer psykisk utviklingshemming</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation" value="rus" onchange="rvHandleRadio(this, 'situation', 'rus')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten er i behandling for rusutfordringer</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation" value="fengsel" onchange="rvHandleRadio(this, 'situation', 'fengsel')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten soner straff i fengsel eller bor i overgangsbolig</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation" value="angst" onchange="rvHandleRadio(this, 'situation', 'angst')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten har alvorlig tannbehandlingsangst (tortur, overgrep eller odontofobi)</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation" value="flyktning" onchange="rvHandleRadio(this, 'situation', 'flyktning')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten er flyktning, asyls&#248;ker eller har nylig flyttet til Norge</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation" value="ingen" onchange="rvHandleRadio(this, 'situation', 'ingen')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Ingen av disse</span>
+          </label>
+        </div>
+        <div class="rv-buttons">
+          <button class="rv-btn rv-btn-secondary" onclick="rvPrevStep(2)">Tilbake</button>
+          <button class="rv-btn rv-btn-primary" id="rvNext2" disabled onclick="rvNextStep(2)">Neste steg</button>
+        </div>
+      </div>
+
+      <!-- STEG 2b: Livssituasjon (19-28) -->
+      <div class="rv-step" id="rvStep2b" role="group" aria-labelledby="rvStep2bLabel rvStep2bQ">
+        <div class="rv-step-label" id="rvStep2bLabel">Steg 2 av 3</div>
+        <div class="rv-question" id="rvStep2bQ">Gjelder noen av disse situasjonene for pasienten i tillegg?</div>
+        <p class="rv-hint">Pasienten har allerede rett til rabattert behandling (25 % av offentlige takster). Noen situasjoner gir rett til helt gratis behandling.</p>
+        <div class="rv-options" role="radiogroup" aria-labelledby="rvStep2bQ">
+          <label class="rv-option">
+            <input type="radio" name="rv-situation2b" value="institusjon" onchange="rvHandleRadio(this, 'situation2b', 'institusjon')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten bor p&#229; sykehjem eller i et bo- og behandlingssenter</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation2b" value="hjemmesykepleie" onchange="rvHandleRadio(this, 'situation2b', 'hjemmesykepleie')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten mottar hjemmesykepleie</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation2b" value="utviklingshemming" onchange="rvHandleRadio(this, 'situation2b', 'utviklingshemming')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten har en diagnose som inneb&#230;rer psykisk utviklingshemming</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation2b" value="rus" onchange="rvHandleRadio(this, 'situation2b', 'rus')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten er i behandling for rusutfordringer</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation2b" value="fengsel" onchange="rvHandleRadio(this, 'situation2b', 'fengsel')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten soner straff i fengsel eller bor i overgangsbolig</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation2b" value="angst" onchange="rvHandleRadio(this, 'situation2b', 'angst')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten har alvorlig tannbehandlingsangst (tortur, overgrep eller odontofobi)</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation2b" value="flyktning" onchange="rvHandleRadio(this, 'situation2b', 'flyktning')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten er flyktning, asyls&#248;ker eller har nylig flyttet til Norge</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-situation2b" value="ingen" onchange="rvHandleRadio(this, 'situation2b', 'ingen')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Ingen av disse</span>
+          </label>
+        </div>
+        <div class="rv-buttons">
+          <button class="rv-btn rv-btn-secondary" onclick="rvPrevStep('2b')">Tilbake</button>
+          <button class="rv-btn rv-btn-primary" id="rvNext2b" disabled onclick="rvNextStep('2b')">Se resultat</button>
+        </div>
+      </div>
+
+      <!-- Oppf&#248;lging: Institusjon -->
+      <div class="rv-step" id="rvStepInst" role="group" aria-labelledby="rvStepInstLabel">
+        <div class="rv-step-label" id="rvStepInstLabel">Oppf&#248;lgingssp&#248;rsm&#229;l</div>
+        <div class="rv-question" id="rvInstQ1">Hvor lenge har pasienten bodd i institusjonen?</div>
+        <div class="rv-options" role="radiogroup" aria-labelledby="rvInstQ1">
+          <label class="rv-option">
+            <input type="radio" name="rv-inst" value="over3" onchange="rvHandleRadio(this, 'inst', 'over3')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>3 m&#229;neder eller mer</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-inst" value="under3ment" onchange="rvHandleRadio(this, 'inst', 'under3ment')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Under 3 m&#229;neder, men oppholdet er ment &#229; vare 3 m&#229;neder eller mer</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-inst" value="under3kort" onchange="rvHandleRadio(this, 'inst', 'under3kort')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Under 3 m&#229;neder, og oppholdet er ikke ment &#229; vare s&#229; lenge</span>
+          </label>
+        </div>
+        <div class="rv-question" id="rvInstQ2" style="margin-top:0.5rem;">Er institusjonen offentlig eller har avtale med kommunen eller helseforetaket?</div>
+        <p class="rv-hint">Dette gjelder institusjoner i b&#229;de kommunehelsetjenesten og spesialisthelsetjenesten.</p>
+        <div class="rv-options" role="radiogroup" aria-labelledby="rvInstQ2">
+          <label class="rv-option">
+            <input type="radio" name="rv-insttype" value="offentlig" onchange="rvHandleRadio(this, 'insttype', 'offentlig')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Ja, offentlig eller privat med avtale (kommunehelsetjenesten eller spesialisthelsetjenesten)</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-insttype" value="privat" onchange="rvHandleRadio(this, 'insttype', 'privat')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Nei, privat institusjon uten avtale</span>
+          </label>
+        </div>
+        <div class="rv-buttons">
+          <button class="rv-btn rv-btn-secondary" onclick="rvBackFromFollowup()">Tilbake</button>
+          <button class="rv-btn rv-btn-primary" id="rvNextInst" disabled onclick="rvShowResult()">Se resultat</button>
+        </div>
+      </div>
+
+      <!-- Oppf&#248;lging: Hjemmesykepleie -->
+      <div class="rv-step" id="rvStepHjem" role="group" aria-labelledby="rvStepHjemLabel">
+        <div class="rv-step-label" id="rvStepHjemLabel">Oppf&#248;lgingssp&#248;rsm&#229;l</div>
+        <div class="rv-question" id="rvHjemQ1">Hva slags hjelp mottar pasienten i hjemmet?</div>
+        <div class="rv-options" role="radiogroup" aria-labelledby="rvHjemQ1">
+          <label class="rv-option">
+            <input type="radio" name="rv-hjem" value="sykepleie" onchange="rvHandleRadio(this, 'hjem', 'sykepleie')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Hjemmesykepleie (s&#229;rbehandling, medisinh&#229;ndtering, psykiatrisk sykepleie e.l.)</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-hjem" value="praktisk" onchange="rvHandleRadio(this, 'hjem', 'praktisk')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Praktisk bistand (matlaging, handling, f&#248;lge til avtaler, hjelp til &#229; dusje)</span>
+          </label>
+        </div>
+        <div class="rv-question" id="rvHjemQ2" style="margin-top:0.5rem;">Mottar pasienten hjemmesykepleie ukentlig eller oftere?</div>
+        <div class="rv-options" role="radiogroup" aria-labelledby="rvHjemQ2">
+          <label class="rv-option">
+            <input type="radio" name="rv-hjemfrekvens" value="ukentlig" onchange="rvHandleRadio(this, 'hjemfrekvens', 'ukentlig')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Ja, ukentlig eller oftere</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-hjemfrekvens" value="sjeldnere" onchange="rvHandleRadio(this, 'hjemfrekvens', 'sjeldnere')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Nei, sjeldnere enn ukentlig</span>
+          </label>
+        </div>
+        <div class="rv-question" id="rvHjemQ3" style="margin-top:0.5rem;">Hvor lenge har pasienten mottatt hjemmesykepleie?</div>
+        <div class="rv-options" role="radiogroup" aria-labelledby="rvHjemQ3">
+          <label class="rv-option">
+            <input type="radio" name="rv-hjemtid" value="over3" onchange="rvHandleRadio(this, 'hjemtid', 'over3')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>3 m&#229;neder eller mer</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-hjemtid" value="under3ment" onchange="rvHandleRadio(this, 'hjemtid', 'under3ment')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Under 3 m&#229;neder, men det er ment &#229; vare 3 m&#229;neder eller mer</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-hjemtid" value="under3kort" onchange="rvHandleRadio(this, 'hjemtid', 'under3kort')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Under 3 m&#229;neder, og det er ikke ment &#229; vare s&#229; lenge</span>
+          </label>
+        </div>
+        <div class="rv-buttons">
+          <button class="rv-btn rv-btn-secondary" onclick="rvBackFromFollowup()">Tilbake</button>
+          <button class="rv-btn rv-btn-primary" id="rvNextHjem" disabled onclick="rvShowResult()">Se resultat</button>
+        </div>
+      </div>
+
+      <!-- Oppf&#248;lging: Rus -->
+      <div class="rv-step" id="rvStepRus" role="group" aria-labelledby="rvStepRusLabel">
+        <div class="rv-step-label" id="rvStepRusLabel">Oppf&#248;lgingssp&#248;rsm&#229;l</div>
+        <div class="rv-question" id="rvRusQ1">Hvilken type tjeneste mottar pasienten?</div>
+        <div class="rv-options" role="radiogroup" aria-labelledby="rvRusQ1">
+          <label class="rv-option">
+            <input type="radio" name="rv-rus" value="lar" onchange="rvHandleRadio(this, 'rus', 'lar')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>LAR-behandling (legemiddelassistert rehabilitering)</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-rus" value="avlastning" onchange="rvHandleRadio(this, 'rus', 'avlastning')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>P&#229;r&#248;rendest&#248;tte i form av avlastningstiltak</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-rus" value="assistanse" onchange="rvHandleRadio(this, 'rus', 'assistanse')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Personlig assistanse (praktisk bistand, oppl&#230;ring eller st&#248;ttekontakt)</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-rus" value="annet" onchange="rvHandleRadio(this, 'rus', 'annet')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Annen type behandling eller oppf&#248;lging</span>
+          </label>
+        </div>
+        <div class="rv-question" id="rvRusQ2" style="margin-top:0.5rem;">Hvor lenge har pasienten mottatt tjenesten (eller hvor lenge er den ment &#229; vare)?</div>
+        <div class="rv-options" role="radiogroup" aria-labelledby="rvRusQ2">
+          <label class="rv-option">
+            <input type="radio" name="rv-rustid" value="over3" onchange="rvHandleRadio(this, 'rustid', 'over3')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>3 sammenhengende m&#229;neder eller mer</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-rustid" value="under3ment" onchange="rvHandleRadio(this, 'rustid', 'under3ment')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Under 3 m&#229;neder, men det er ment &#229; vare 3 m&#229;neder eller mer</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-rustid" value="under3kort" onchange="rvHandleRadio(this, 'rustid', 'under3kort')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Under 3 m&#229;neder, og det er ikke ment &#229; vare s&#229; lenge</span>
+          </label>
+        </div>
+        <div class="rv-buttons">
+          <button class="rv-btn rv-btn-secondary" onclick="rvBackFromFollowup()">Tilbake</button>
+          <button class="rv-btn rv-btn-primary" id="rvNextRus" disabled onclick="rvShowResult()">Se resultat</button>
+        </div>
+      </div>
+
+      <!-- Oppf&#248;lging: Fengsel -->
+      <div class="rv-step" id="rvStepFengsel" role="group" aria-labelledby="rvStepFengselLabel rvFengselQ">
+        <div class="rv-step-label" id="rvStepFengselLabel">Oppf&#248;lgingssp&#248;rsm&#229;l</div>
+        <div class="rv-question" id="rvFengselQ">Hva slags soning gjelder?</div>
+        <div class="rv-options" role="radiogroup" aria-labelledby="rvFengselQ">
+          <label class="rv-option">
+            <input type="radio" name="rv-fengsel" value="over3" onchange="rvHandleRadio(this, 'fengsel', 'over3')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten soner mer enn 3 m&#229;neder i fengsel eller overgangsbolig</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-fengsel" value="under3" onchange="rvHandleRadio(this, 'fengsel', 'under3')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten soner under 3 m&#229;neder</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-fengsel" value="hjemme" onchange="rvHandleRadio(this, 'fengsel', 'hjemme')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Pasienten har hjemmesoning</span>
+          </label>
+        </div>
+        <div class="rv-buttons">
+          <button class="rv-btn rv-btn-secondary" onclick="rvBackFromFollowup()">Tilbake</button>
+          <button class="rv-btn rv-btn-primary" id="rvNextFengsel" disabled onclick="rvShowResult()">Se resultat</button>
+        </div>
+      </div>
+
+      <!-- Oppf&#248;lging: Flyktning (29+) -->
+      <div class="rv-step" id="rvStepFlyktning" role="group" aria-labelledby="rvStepFlyktningLabel">
+        <div class="rv-step-label" id="rvStepFlyktningLabel">Resultat</div>
+        <div class="rv-result-header">
+          <div class="rv-result-icon gray" aria-hidden="true">&#8211;</div>
+          <div class="rv-result-title">Pasienten m&#229; betale for tannbehandling selv</div>
+        </div>
+        <div class="rv-result-body">
+          <p>Voksne flyktninger og asyls&#248;kere m&#229; selv kontakte tannlege og betale for behandlingen, inkludert eventuelle tolkeutgifter.</p>
+        </div>
+        <div class="rv-buttons" style="margin-top:1rem;">
+          <button class="rv-btn rv-btn-secondary" onclick="rvBackFromFollowup()">Tilbake</button>
+          <button class="rv-btn rv-btn-restart" onclick="rvRestart()">Start p&#229; nytt</button>
+        </div>
+      </div>
+
+      <!-- Oppf&#248;lging: Flyktning (19-28) -->
+      <div class="rv-step" id="rvStepFlyktning1928" role="group" aria-labelledby="rvStepFlykt1928Label rvFlykt1928Q">
+        <div class="rv-step-label" id="rvStepFlykt1928Label">Oppf&#248;lgingssp&#248;rsm&#229;l</div>
+        <div class="rv-question" id="rvFlykt1928Q">Har pasienten permanent oppholdstillatelse eller bodd i Norge i minst 5 &#229;r?</div>
+        <div class="rv-options" role="radiogroup" aria-labelledby="rvFlykt1928Q">
+          <label class="rv-option">
+            <input type="radio" name="rv-flykt1928" value="ja" onchange="rvHandleRadio(this, 'flykt1928', 'ja')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Ja, permanent opphold eller 5+ &#229;rs botid</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-flykt1928" value="unntak" onchange="rvHandleRadio(this, 'flykt1928', 'unntak')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Nei, men pasienten kommer fra et unntaksland (EU/E&#216;S, Australia, Canada, USA m.fl.)</span>
+          </label>
+          <label class="rv-option">
+            <input type="radio" name="rv-flykt1928" value="nei" onchange="rvHandleRadio(this, 'flykt1928', 'nei')">
+            <span class="rv-radio" aria-hidden="true"></span>
+            <span>Nei, under 5 &#229;rs botid og ikke fra unntaksland</span>
+          </label>
+        </div>
+        <div class="rv-buttons">
+          <button class="rv-btn rv-btn-secondary" onclick="rvBackFromFollowup()">Tilbake</button>
+          <button class="rv-btn rv-btn-primary" id="rvNextFlykt1928" disabled onclick="rvShowResult()">Se resultat</button>
+        </div>
+      </div>
+
+      <!-- RESULTAT -->
+      <div class="rv-step" id="rvStepResult" role="status">
+        <div class="rv-step-label">Resultat</div>
+        <div id="rvResultContent"></div>
+        <div class="rv-buttons" style="margin-top:1.5rem;">
+          <button class="rv-btn rv-btn-restart" onclick="rvRestart()">Start p&#229; nytt</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var state = {};
+  var totalSteps = 2;
+  var currentStep = 1;
+
+  var innmeldingsUrl = 'https://telemarkfylke.no/no/meny/tjenester/tannhelse/for-samarbeidspartnere/';
+  var tooUrl = 'https://telemarkfylke.no/no/meny/tjenester/tannhelse/vare-behandlingstilbud/tannbehandlingsskrekk-too-team/';
+
+  function announce(text) {
+    var live = document.getElementById('rvLive');
+    live.textContent = '';
+    setTimeout(function() { live.textContent = text; }, 100);
+  }
+
+  function updateProgress() {
+    var prog = document.getElementById('rvProgress');
+    var dots = '';
+    for (var i = 1; i <= totalSteps; i++) {
+      var cls = 'rv-progress-dot';
+      if (i < currentStep) cls += ' completed';
+      else if (i === currentStep) cls += ' active';
+      dots += '<span class="' + cls + '"></span>';
+    }
+    prog.innerHTML = dots;
+    prog.setAttribute('aria-valuenow', currentStep);
+    prog.setAttribute('aria-valuemax', totalSteps);
+  }
+
+  function showStep(id) {
+    var steps = document.querySelectorAll('.rv-step');
+    for (var i = 0; i < steps.length; i++) steps[i].classList.remove('active');
+    var step = document.getElementById(id);
+    step.classList.add('active');
+    var target = step.querySelector('.rv-question, .rv-result-title, .rv-step-label');
+    if (target) { target.setAttribute('tabindex', '-1'); target.focus(); }
+  }
+
+  function checkBtn(btnId, conditions) {
+    var btn = document.getElementById(btnId);
+    if (!btn) return;
+    var ok = true;
+    for (var i = 0; i < conditions.length; i++) { if (!state[conditions[i]]) ok = false; }
+    btn.disabled = !ok;
+  }
+
+  function innmeldingsLenke() {
+    return '<div class="rv-link-row">' +
+      '<a href="' + innmeldingsUrl + '" target="_blank" class="rv-link-btn">\u00c5pne innmeldingsskjema</a>' +
+      '</div>';
+  }
+
+  function tooLenke() {
+    return '<div class="rv-link-row">' +
+      '<a href="' + tooUrl + '" target="_blank" class="rv-link-btn">Les mer om TOO-tilbudet</a>' +
+      '</div>';
+  }
+
+  function helfoInfo() {
+    return '<div class="rv-note">' +
+      '<p><strong>Merk:</strong> Pasienten kan likevel ha rett til st\u00f8nad fra Helfo etter folketrygdloven \u00a7 5-6 ved bestemte tilstander.</p>' +
+      '<button class="rv-helfo-toggle" onclick="document.getElementById(\'rvHelfoList\').classList.toggle(\'open\'); this.textContent = this.textContent === \'Vis tilstander \u25bc\' ? \'Skjul tilstander \u25b2\' : \'Vis tilstander \u25bc\'">Vis tilstander \u25bc</button>' +
+      '<ol id="rvHelfoList" class="rv-helfo-list">' +
+      '<li>Sjelden medisinsk tilstand</li>' +
+      '<li>Leppe-kjeve-ganespalte</li>' +
+      '<li>Svulster i munnhulen, tilgrensende vev eller hoderegionen</li>' +
+      '<li>Infeksjonsforebyggende tannbehandling ved s\u00e6rlige medisinske tilstander</li>' +
+      '<li>Sykdommer og anomalier i munn og kjeve</li>' +
+      '<li>Periodontitt</li>' +
+      '<li>Tannutviklingsforstyrrelser</li>' +
+      '<li>Bittanomalier</li>' +
+      '<li>Patologisk tap av tannsubstans ved attrisjon/erosjon</li>' +
+      '<li>Hyposalivasjon</li>' +
+      '<li>Allergiske reaksjoner mot tannrestaureringsmaterialer</li>' +
+      '<li>Tannskade ved godkjent yrkesskade</li>' +
+      '<li>Tannskade ved ulykke, som ikke er yrkesskade</li>' +
+      '<li>Sterkt nedsatt evne til egenomsorg hos personer med varig sykdom eller nedsatt funksjonsevne</li>' +
+      '<li>Helt eller delvis tanntap, uten egne tenner i underkjeven</li>' +
+      '</ol></div>';
+  }
+
+  window.rvHandleRadio = function(input, key, val) {
+    state[key] = val;
+    var options = input.closest('.rv-options').querySelectorAll('.rv-option');
+    for (var i = 0; i < options.length; i++) options[i].classList.remove('selected');
+    input.closest('.rv-option').classList.add('selected');
+
+    if (key === 'age') checkBtn('rvNext1', ['age']);
+    if (key === 'situation') checkBtn('rvNext2', ['situation']);
+    if (key === 'situation2b') checkBtn('rvNext2b', ['situation2b']);
+    if (key === 'inst' || key === 'insttype') checkBtn('rvNextInst', ['inst', 'insttype']);
+    if (key === 'hjem' || key === 'hjemfrekvens' || key === 'hjemtid') checkBtn('rvNextHjem', ['hjem', 'hjemfrekvens', 'hjemtid']);
+    if (key === 'rus' || key === 'rustid') checkBtn('rvNextRus', ['rus', 'rustid']);
+    if (key === 'fengsel') checkBtn('rvNextFengsel', ['fengsel']);
+    if (key === 'flykt1928') checkBtn('rvNextFlykt1928', ['flykt1928']);
+  };
+
+  window.rvNextStep = function(step) {
+    if (step === 1) {
+      currentStep = 2;
+      if (state.age === '0-18') { totalSteps = 2; updateProgress(); showResultAge018(); announce('Resultat vist.'); return; }
+      if (state.age === '19-28') { totalSteps = 3; updateProgress(); showStep('rvStep2b'); announce('Steg 2 av 3.'); return; }
+      totalSteps = 3; updateProgress(); showStep('rvStep2'); announce('Steg 2 av 3.');
+    }
+    else if (step === 2) {
+      currentStep = 3; updateProgress();
+      var s = state.situation;
+      if (s === 'ingen') { showResultNoRights(); return; }
+      if (s === 'institusjon') { showStep('rvStepInst'); return; }
+      if (s === 'hjemmesykepleie') { showStep('rvStepHjem'); return; }
+      if (s === 'utviklingshemming') { showResultUtviklingshemming(); return; }
+      if (s === 'rus') { showStep('rvStepRus'); return; }
+      if (s === 'fengsel') { showStep('rvStepFengsel'); return; }
+      if (s === 'angst') { showResultAngst(); return; }
+      if (s === 'flyktning') { showStep('rvStepFlyktning'); return; }
+    }
+    else if (step === '2b') {
+      currentStep = 3; updateProgress();
+      var s2 = state.situation2b;
+      if (s2 === 'ingen') { showResult1928Standard(); return; }
+      if (s2 === 'institusjon') { showStep('rvStepInst'); return; }
+      if (s2 === 'hjemmesykepleie') { showStep('rvStepHjem'); return; }
+      if (s2 === 'utviklingshemming') { showResultUtviklingshemming(); return; }
+      if (s2 === 'rus') { showStep('rvStepRus'); return; }
+      if (s2 === 'fengsel') { showStep('rvStepFengsel'); return; }
+      if (s2 === 'angst') { showResultAngst(); return; }
+      if (s2 === 'flyktning') { showStep('rvStepFlyktning1928'); return; }
+    }
+  };
+
+  window.rvPrevStep = function(step) {
+    if (step === 2 || step === '2b') { currentStep = 1; totalSteps = 2; updateProgress(); showStep('rvStep1'); announce('Tilbake til steg 1.'); }
+  };
+
+  window.rvBackFromFollowup = function() {
+    currentStep = 2;
+    delete state.inst; delete state.insttype;
+    delete state.hjem; delete state.hjemfrekvens; delete state.hjemtid;
+    delete state.rus; delete state.rustid;
+    delete state.fengsel; delete state.flykt1928;
+    updateProgress();
+    showStep(state.age === '19-28' ? 'rvStep2b' : 'rvStep2');
+    announce('Tilbake til steg 2.');
+  };
+
+  function showResultHTML(iconClass, iconSymbol, title, bodyHTML) {
+    document.getElementById('rvResultContent').innerHTML =
+      '<div class="rv-result-header">' +
+      '<div class="rv-result-icon ' + iconClass + '" aria-hidden="true">' + iconSymbol + '</div>' +
+      '<div class="rv-result-title">' + title + '</div></div>' +
+      '<div class="rv-result-body">' + bodyHTML + '</div>';
+    showStep('rvStepResult');
+    announce('Resultatet er klart.');
+  }
+
+  function showResultAge018() {
+    showResultHTML('green', '\u2713', 'Pasienten har rett til gratis tannbehandling',
+      '<p>Barn og ungdom har rett til gratis tannbehandling frem til de fyller 19 \u00e5r. Dette gjelder all behandling, unntatt tannregulering.</p>' +
+      '<div class="rv-result-section">' +
+      '<p>Pasienten kalles inn til tannkontroll jevnlig. Kontrollene starter som regel det \u00e5ret barnet fyller 3 \u00e5r.</p>' +
+      '<p>Hvor ofte pasienten blir kalt inn avhenger av tannhelsen. For de med god tannhelse er det vanlig med kontroll hver 24. m\u00e5ned.</p>' +
+      '<p>F\u00f8r barnet fyller 3 \u00e5r f\u00f8lges tannhelsen opp av helsesykepleier p\u00e5 helsestasjonen.</p></div>'
+    );
+  }
+
+  function showResult1928Standard() {
+    showResultHTML('green', '\u2713', 'Pasienten har rett til rabattert tannbehandling',
+      '<p>Fra og med 1. januar det \u00e5ret pasienten fyller 19 \u00e5r betales det for tannbehandling. Rabattordningen gjelder til og med det \u00e5ret pasienten fyller 28 \u00e5r.</p>' +
+      '<div class="rv-result-section"><p><strong>Pasienten betaler 25 % av offentlige takster</strong>, fastsatt av Helse- og omsorgsdepartementet.</p></div>' +
+      '<div class="rv-note">Tilbudet gjelder bare hos offentlige tannklinikker. Behandling hos private tannleger og tannpleiere dekkes ikke.</div>'
+    );
+  }
+
+  function showResultNoRights() {
+    showResultHTML('gray', '\u2013', 'Pasienten har ikke rett til gratis eller rabattert tannbehandling',
+      '<p>Basert p\u00e5 svarene har pasienten ikke rett til gratis eller rabattert tannbehandling i den offentlige tannhelsetjenesten.</p>' +
+      '<p>Pasienten m\u00e5 selv kontakte tannlege og betale for behandlingen.</p>' +
+      helfoInfo()
+    );
+  }
+
+  function showResultUtviklingshemming() {
+    showResultHTML('green', '\u2713', 'Pasienten har rett til gratis tannbehandling',
+      '<p>Pasienten har rett til gratis tannbehandling hos den offentlige tannhelsetjenesten.</p>' +
+      '<div class="rv-result-section">' +
+      '<p>Diagnosen m\u00e5 v\u00e6re bekreftet av fastlege eller psykiater.</p>' +
+      '<p>Diagnosen m\u00e5 v\u00e6re registrert som <strong>F70\u2013F79</strong> etter ICD-10-systemet eller <strong>P85</strong> etter ICPC-2.</p></div>' +
+      '<div class="rv-note">Andre diagnoser gir ikke rett til gratis tannbehandling gjennom denne ordningen.</div>' +
+      innmeldingsLenke()
+    );
+  }
+
+  function showResultAngst() {
+    showResultHTML('green', '\u2713', 'Pasienten kan f\u00e5 tilrettelagt tannbehandling (TOO)',
+      '<p>Pasienten kan f\u00e5 tilrettelagt tannbehandling gjennom TOO-tilbudet. Dette gjelder ved alvorlig tannbehandlingsangst knyttet til:</p>' +
+      '<div class="rv-result-section"><p>Tortur</p><p>Overgrep</p><p>Odontofobi (sterk tannbehandlingsskrekk)</p></div>' +
+      '<p>Pasienten kan ta kontakt selv eller f\u00e5 henvisning fra tannlege, tannpleier, lege eller psykolog.</p>' +
+      tooLenke()
+    );
+  }
+
+  window.rvShowResult = function() {
+    var sit = state.situation || state.situation2b;
+
+    if (sit === 'institusjon') {
+      if (state.insttype === 'privat') {
+        showResultHTML('gray', '\u2013', 'Pasienten har ikke rett til gratis tannbehandling',
+          '<p>Pasienter p\u00e5 private institusjoner uten avtale med kommunen eller helseforetaket har ikke rett til gratis tannbehandling.</p>'
+        );
+      } else if (state.inst === 'over3') {
+        showResultHTML('green', '\u2713', 'Pasienten har rett til gratis tannbehandling',
+          '<p>Pasienten har rett til gratis tannbehandling hos den offentlige tannhelsetjenesten.</p>' +
+          '<div class="rv-result-section"><p>Tilbudet gjelder n\u00f8dvendig tannbehandling som gj\u00f8r at pasienten kan tygge maten, snakke tydelig og v\u00e6re sammen med andre uten ubehag fra tennene.</p></div>' +
+          innmeldingsLenke()
+        );
+      } else if (state.inst === 'under3ment') {
+        showResultHTML('yellow', '!', 'Pasienten har rett til akutt tannbehandling',
+          '<p>Pasienten har bodd i institusjonen i under tre m\u00e5neder, men oppholdet er ment \u00e5 vare lenger. Pasienten har derfor rett til akutt tannbehandling i denne perioden.</p>' +
+          '<div class="rv-result-section"><p>Etter tre m\u00e5neder f\u00e5r pasienten rett til n\u00f8dvendig gratis tannbehandling.</p></div>' +
+          innmeldingsLenke()
+        );
+      } else {
+        showResultHTML('gray', '\u2013', 'Pasienten har ikke rett til gratis tannbehandling',
+          '<p>Oppholdet er ment \u00e5 vare under tre m\u00e5neder. Pasienten har derfor ikke rett til gratis tannbehandling gjennom denne ordningen.</p>'
+        );
+      }
+    }
+
+    else if (sit === 'hjemmesykepleie') {
+      if (state.hjem === 'praktisk') {
+        showResultHTML('gray', '\u2013', 'Pasienten har ikke rett til gratis tannbehandling gjennom denne ordningen',
+          '<p>Praktisk bistand som matlaging, hjelp til \u00e5 dusje, handle eller f\u00f8lge til avtaler regnes ikke som hjemmesykepleie.</p>' +
+          '<p>Hjemmesykepleie er helsetjenester som s\u00e5rbehandling, medisinh\u00e5ndtering og psykiatrisk sykepleie.</p>'
+        );
+      } else if (state.hjemfrekvens === 'sjeldnere') {
+        showResultHTML('gray', '\u2013', 'Pasienten oppfyller trolig ikke kravene',
+          '<p>For \u00e5 ha rett til gratis tannbehandling gjennom denne ordningen m\u00e5 pasienten motta hjemmesykepleie ukentlig eller oftere.</p>' +
+          '<p>Kontakt kommunen for \u00e5 avklare.</p>'
+        );
+      } else if (state.hjemtid === 'over3') {
+        showResultHTML('green', '\u2713', 'Pasienten har rett til gratis tannbehandling',
+          '<p>Pasienten har rett til gratis tannbehandling fra den offentlige tannhelsetjenesten.</p>' +
+          '<div class="rv-result-section"><p>Kommunen har ansvar for \u00e5 informere pasienten om tilbudet og kontakte tannhelsetjenesten.</p></div>' +
+          innmeldingsLenke()
+        );
+      } else if (state.hjemtid === 'under3ment') {
+        showResultHTML('yellow', '!', 'Pasienten har rett til akutt tannbehandling',
+          '<p>Pasienten har mottatt hjemmesykepleie i under tre m\u00e5neder, men det er ment \u00e5 vare lenger. Pasienten har derfor rett til akutt tannbehandling i denne perioden.</p>' +
+          '<div class="rv-result-section"><p>Etter tre m\u00e5neder med ukentlig hjemmesykepleie f\u00e5r pasienten rett til n\u00f8dvendig gratis tannbehandling.</p></div>' +
+          innmeldingsLenke()
+        );
+      } else {
+        showResultHTML('gray', '\u2013', 'Pasienten har ikke rett til gratis tannbehandling enn\u00e5',
+          '<p>Hjemmesykepleien er ment \u00e5 vare under tre m\u00e5neder. Pasienten har derfor ikke rett til gratis tannbehandling gjennom denne ordningen.</p>'
+        );
+      }
+    }
+
+    else if (sit === 'rus') {
+      var riktig = (state.rus === 'lar' || state.rus === 'avlastning' || state.rus === 'assistanse');
+      if (!riktig) {
+        showResultHTML('gray', '\u2013', 'Pasienten oppfyller trolig ikke vilk\u00e5rene',
+          '<p>Basert p\u00e5 svarene ser det ut til at pasienten ikke oppfyller vilk\u00e5rene for gratis tannbehandling gjennom denne ordningen.</p>' +
+          '<div class="rv-note">Kontakt ruskontakten for \u00e5 avklare. De kan hjelpe med \u00e5 finne ut om pasienten har rettigheter.</div>'
+        );
+      } else if (state.rustid === 'over3') {
+        showResultHTML('green', '\u2713', 'Pasienten har rett til gratis tannbehandling',
+          '<p>Pasienten har rett til gratis tannbehandling fra den offentlige tannhelsetjenesten.</p>' +
+          '<div class="rv-result-section"><p>Tilbudet gjelder n\u00f8dvendig tannbehandling som gj\u00f8r at pasienten kan spise, snakke og v\u00e6re sammen med andre uten problemer fra tennene.</p></div>' +
+          innmeldingsLenke()
+        );
+      } else if (state.rustid === 'under3ment') {
+        showResultHTML('yellow', '!', 'Pasienten har rett til akutt tannbehandling',
+          '<p>Pasienten har mottatt tjenesten i under tre m\u00e5neder, men den er ment \u00e5 vare lenger. Pasienten har derfor rett til akutt tannbehandling i denne perioden.</p>' +
+          '<div class="rv-result-section"><p>Etter tre sammenhengende m\u00e5neder f\u00e5r pasienten rett til n\u00f8dvendig gratis tannbehandling.</p></div>' +
+          innmeldingsLenke()
+        );
+      } else {
+        showResultHTML('gray', '\u2013', 'Pasienten har ikke rett til gratis tannbehandling enn\u00e5',
+          '<p>Tjenesten er ment \u00e5 vare under tre m\u00e5neder. Pasienten har derfor ikke rett til gratis tannbehandling gjennom denne ordningen.</p>' +
+          '<div class="rv-note">Kontakt ruskontakten for \u00e5 avklare. Situasjonen kan endre seg.</div>'
+        );
+      }
+    }
+
+    else if (sit === 'fengsel') {
+      if (state.fengsel === 'over3') {
+        showResultHTML('green', '\u2713', 'Pasienten har rett til gratis tannbehandling',
+          '<p>Innsatte som soner mer enn tre m\u00e5neder f\u00e5r tilbud om n\u00f8dvendig gratis tannbehandling. Gjelder i fengsel og overgangsbolig.</p>' +
+          '<p>Pasienten har ogs\u00e5 alltid rett til akutt tannbehandling.</p>'
+        );
+      } else if (state.fengsel === 'under3') {
+        showResultHTML('yellow', '!', 'Pasienten har rett til akutt tannbehandling',
+          '<p>Pasienten soner under tre m\u00e5neder og har rett til akutt tannbehandling gjennom hele soningen.</p>' +
+          '<div class="rv-note">N\u00f8dvendig gratis tannbehandling gjelder f\u00f8rst ved soning over tre m\u00e5neder.</div>'
+        );
+      } else {
+        showResultHTML('gray', '\u2013', 'Pasienten har ikke rett til gratis tannbehandling',
+          '<p>Hjemmesoning gir ikke rett til gratis tannbehandling.</p>'
+        );
+      }
+    }
+
+    else if (sit === 'flyktning') {
+      if (state.flykt1928 === 'ja' || state.flykt1928 === 'unntak') {
+        showResultHTML('green', '\u2713', 'Pasienten har rett til rabattert tannbehandling',
+          '<p>Pasienten har rett til tannbehandling til redusert pris (25 % av offentlige takster).</p>' +
+          '<div class="rv-result-section"><p>N\u00f8dvendige tolkeutgifter dekkes ogs\u00e5.</p></div>'
+        );
+      } else {
+        showResultHTML('gray', '\u2013', 'Pasienten har ikke rett til rabattert tannbehandling enn\u00e5',
+          '<p>Uten permanent oppholdstillatelse m\u00e5 pasienten ha bodd i Norge i minst fem \u00e5r for \u00e5 f\u00e5 rett til tannbehandling til redusert pris.</p>' +
+          '<p>Pasienten m\u00e5 selv bestille tannlegetime og betale full pris.</p>' +
+          '<div class="rv-note"><strong>Unntak:</strong> Botidskravet gjelder ikke pasienter fra EU/E\u00d8S-land, Australia, Bosnia-Hercegovina, Canada, Chile, India, Israel, Montenegro, Serbia, Sveits, Tyrkia eller USA.</div>'
+        );
+      }
+    }
+  };
+
+  window.rvRestart = function() {
+    state = {};
+    currentStep = 1;
+    totalSteps = 2;
+    updateProgress();
+    var opts = document.querySelectorAll('.rv-option');
+    for (var i = 0; i < opts.length; i++) opts[i].classList.remove('selected');
+    var radios = document.querySelectorAll('.rv-wizard input[type="radio"]');
+    for (var i = 0; i < radios.length; i++) radios[i].checked = false;
+    var btns = ['rvNext1','rvNext2','rvNext2b','rvNextInst','rvNextHjem','rvNextRus','rvNextFengsel','rvNextFlykt1928'];
+    for (var i = 0; i < btns.length; i++) { var b = document.getElementById(btns[i]); if (b) b.disabled = true; }
+    showStep('rvStep1');
+    announce('Veiviseren er nullstilt. Steg 1 av 2.');
+  };
+
+  updateProgress();
+})();
+</script>
